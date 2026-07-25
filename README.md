@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sarah Lash — Agendamento de Extensão de Cílios
 
-## Getting Started
+Aplicação web full-stack (Next.js App Router) para o estúdio **Sarah Lash**, com painel administrativo e fluxo de pagamento Pix.
 
-First, run the development server:
+> **Etapa 1 concluída:** fundação, identidade visual, layouts e páginas com dados mockados. Integrações reais (Supabase, Prisma, Mercado Pago, Resend) virão nas próximas etapas.
+
+## Stack
+
+- Next.js (App Router) + React + TypeScript
+- Tailwind CSS + shadcn/ui + Lucide
+- TanStack Query + React Hook Form + Zod
+- date-fns / date-fns-tz
+- (Próximas etapas) Supabase, Prisma, Mercado Pago, Resend, Vitest, Playwright, Vercel
+
+## Como executar
 
 ```bash
+cd cilios_agendamento-front
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts principais
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Descrição |
+|--------|-----------|
+| `npm run dev` | Ambiente de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run start` | Servidor de produção |
+| `npm run lint` | ESLint |
+| `npm run lint:fix` | ESLint com correção automática |
+| `npm run format` | Prettier |
 
-## Learn More
+Scripts `db:*` e `test*` estão reservados para as etapas seguintes.
 
-To learn more about Next.js, take a look at the following resources:
+## Rotas úteis
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Público
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — Home
+- `/servicos` — Catálogo
+- `/agendar` — Fluxo de agendamento
+- `/pagamento/[bookingCode]` — Pix (mock)
+- `/confirmacao/[bookingCode]` — Confirmação
+- `/consultar-agendamento` — Consulta por código
+- `/admin/login` — Login administrativo (mock)
 
-## Deploy on Vercel
+### Admin (mock)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Qualquer e-mail válido + senha com 4+ caracteres → `/admin/dashboard`
+- Agenda, clientes, serviços, pagamentos, relatórios etc.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Identidade visual
+
+- Preto `#141414` · Marfim `#F8F4EE` · Dourado `#B89A68` · Nude `#D7B8AC`
+- Tipografia: Cormorant Garamond (títulos) + DM Sans (corpo)
+
+## Arquitetura
+
+Veja [docs/architecture/overview.md](docs/architecture/overview.md).
+
+## Variáveis de ambiente
+
+Copie `.env.example` para `.env.local`. Na Etapa 1 nenhuma chave é obrigatória.
+
+## Próxima etapa (Etapa 2)
+
+- Configurar Supabase + Prisma
+- Schema completo, enums, índices e constraints
+- Seed com dados fictícios
+- RLS inicial
+- Documentação de banco e segurança
